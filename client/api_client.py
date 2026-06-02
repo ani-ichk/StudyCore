@@ -8,7 +8,7 @@ from PyQt6.QtWidgets import QMessageBox
 class APIClient:
     """Клиент для взаимодействия с сервером"""
 
-    def __init__(self, base_url: str = "http://127.0.0.1:8085"):  # <- базовый URL без /api/v1
+    def __init__(self, base_url: str = "http://127.0.0.1:8085/api/v1"):  # <- базовый URL без /api/v1
         self.base_url = base_url
         self.access_token: Optional[str] = None
 
