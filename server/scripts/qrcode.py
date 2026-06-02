@@ -14,7 +14,7 @@ try:
 except ImportError:
     OPENCV_AVAILABLE = False
 
-from server.models import QRCode, User, AttendanceLog, EventType
+from models import QRCode, User, AttendanceLog, EventType
 
 
 class QRCodeService:
