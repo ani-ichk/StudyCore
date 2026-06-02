@@ -15,7 +15,7 @@ class MealAccount(Base):
 
     # Связи
     student = relationship("Student", back_populates="meal_account")
-    transactions = relationship("MealTransaction", back_populates="account")
+    transactions = relationship("MealTransaction", back_populates="account", cascade="all, delete-orphan")
 
 
 class MealTransaction(Base):

@@ -18,7 +18,7 @@ async def create_notification(
     current_user: User = Depends(require_roles(["admin", "staff", "teacher"]))
 ):
     """Отправить уведомление пользователю"""
-    user = db.get(User, data.user_id)
+    user = db.query(User).get(data.user_id)
     if not user:
         raise HTTPException(status_code=404, detail="Пользователь не найден")
     return add_notification(db, data.user_id, data.type, data.message)

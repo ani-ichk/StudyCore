@@ -1,10 +1,10 @@
 from sqlalchemy.orm import Session
 from typing import Optional, Tuple
 
-from models import User
-from scripts import authenticate_user
-from crud import add_attendance_log
-from schemas import UserResponse
+from server.models import User
+from server.scripts import authenticate_user
+from server.crud import add_attendance_log
+from server.schemas import UserResponse
 
 
 class AuthService:

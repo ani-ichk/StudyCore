@@ -1,6 +1,7 @@
 from datetime import datetime
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
+from server.models import Key, KeyAction, KeyLog
 from models import Key, KeyAction, KeyLog, KeyAllowedRole
 from schemas import KeyCreate
 
@@ -56,7 +57,7 @@ def delete_key(db: Session, key_id: int):
             KeyLog.key_id == key_id,
             KeyLog.returned_at == None
         ).all()
-        
+
         for log in active_logs:
             log.returned_at = datetime.now()
         db.delete(key)
@@ -115,7 +116,7 @@ def update_key_log_return(db: Session, log_id: int):
 def get_key_allowed_role(
     db: Session, key_id: int, role_name: str
 ):
-    
+
     return db.query(KeyAllowedRole).filter(
         KeyAllowedRole.key_id == key_id,
         KeyAllowedRole.role_name == role_name

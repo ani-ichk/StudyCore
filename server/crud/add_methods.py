@@ -1,9 +1,7 @@
-from models import (
-    User, UserRole, Student, Parent, Grade, Homework,
-    AttendanceLog, Notification, Schedule, NotificationType, Role, MealAccount, Class, Subject
-)
-from .read_methods import check_schedule_conflicts_simple
-from scripts import PasswordHasher
+from server.models import (User, UserRole, Student, Parent, Grade, Homework, AttendanceLog, Notification,
+                           NotificationType, Role, MealAccount, Class, Subject)
+from server.scripts import PasswordHasher
+# from .read_methods import check_schedule_conflicts_simple  # Временно отключаем
 
 
 def add_user(session, login, password, surname, name, patronymic=None,
@@ -78,6 +76,7 @@ def add_student_with_account(session, user_id, class_id, initial_balance=0.0):
     session.refresh(student)
     return student
 
+
 def add_role_to_user(session, user_id, role_id):
     """Добавить роль пользователю"""
     existing = session.query(UserRole).filter_by(user_id=user_id, role_id=role_id).first()
@@ -97,7 +96,6 @@ def add_student(session, user_id, class_id):
     return student
 
 
-
 def add_parent(session, user_id):
     """Добавить родителя"""
     parent = Parent(user_id=user_id)
@@ -105,7 +103,6 @@ def add_parent(session, user_id):
     session.commit()
     session.refresh(parent)
     return parent
-
 
 
 def add_grade(session, student_id, subject_id, teacher_id, value, comment=None):
@@ -121,7 +118,6 @@ def add_grade(session, student_id, subject_id, teacher_id, value, comment=None):
     session.commit()
     session.refresh(grade)
     return grade
-
 
 
 def add_homework(session, class_id, subject_id, teacher_id, description, deadline):
@@ -164,79 +160,14 @@ def add_notification(session, user_id, notification_type, message):
     return notification
 
 
-def add_schedule(session, class_id, subject_id, teacher_id, classroom_id,
-                 day_of_week, lesson_number, start_time=None, end_time=None,
-                 exclude_schedule_id=None):
-    """Добавить запись в расписание с проверкой конфликтов"""
-    # Проверяем конфликты перед добавлением
-    conflict_check = check_schedule_conflicts_simple(
-        session=session,
-        teacher_id=teacher_id,
-        class_id=class_id,
-        day_of_week=day_of_week,
-        lesson_number=lesson_number,
-        exclude_schedule_id=exclude_schedule_id
-    )
-
-    if conflict_check['has_conflicts']:
-        raise ValueError(
-            f"Конфликт расписания:\n{conflict_check['error_message']}"
-        )
-
-    # Создаем запись расписания
-    schedule = Schedule(
-        class_id=class_id,
-        subject_id=subject_id,
-        teacher_id=teacher_id,
-        classroom_id=classroom_id,
-        day_of_week=day_of_week,
-        lesson_number=lesson_number,
-        start_time=start_time,
-        end_time=end_time
-    )
-
-    session.add(schedule)
-    session.commit()
-    session.refresh(schedule)
-
-    # Отправляем уведомления об изменении расписания
-    _notify_schedule_change(session, schedule)
-
-    return schedule
+# Функция add_schedule временно отключена
+# def add_schedule(session, class_id, subject_id, teacher_id, classroom_id,
+#                  day_of_week, lesson_number, start_time=None, end_time=None,
+#                  exclude_schedule_id=None):
+#     """Добавить запись в расписание с проверкой конфликтов"""
+#     ... (закомментировано)
 
 
-def _notify_schedule_change(session, schedule):
-    """Отправить уведомления об изменении расписания"""
-    # Получаем класс
-    class_obj = session.query(Class).get(schedule.class_id)
-    subject = session.query(Subject).get(schedule.subject_id)
-
-    # Уведомления для учеников класса
-    for student in class_obj.students:
-        notification = Notification(
-            user_id=student.user_id,
-            type=NotificationType.SCHEDULE,
-            message=f"Изменение в расписании: {subject.name} "
-                    f"в {schedule.day_of_week}-й день, {schedule.lesson_number}-й урок"
-        )
-        session.add(notification)
-
-        # Уведомления для родителей ученика
-        for parent in student.parents:
-            notification_parent = Notification(
-                user_id=parent.user_id,
-                type=NotificationType.SCHEDULE,
-                message=f"Изменение в расписании вашего ребенка: {subject.name}"
-            )
-            session.add(notification_parent)
-
-    # Уведомление для учителя
-    notification_teacher = Notification(
-        user_id=schedule.teacher_id,
-        type=NotificationType.SCHEDULE,
-        message=f"Вы добавлены в расписание: {subject.name} "
-                f"в классе {class_obj.name}"
-    )
-    session.add(notification_teacher)
-
-    session.commit()
+# def _notify_schedule_change(session, schedule):
+#     """Отправить уведомления об изменении расписания"""
+#     ... (закомментировано)

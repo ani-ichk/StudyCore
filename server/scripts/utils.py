@@ -4,7 +4,7 @@ from datetime import datetime
 
 
 def hash_password(password: str) -> str:
-    """Хэширование пароля (заглушка, в реальном приложении использовать bcrypt или аналоги)"""
+    """Хэширование пароля (заглушка)"""
     return hashlib.sha256(password.encode()).hexdigest()
 
 
