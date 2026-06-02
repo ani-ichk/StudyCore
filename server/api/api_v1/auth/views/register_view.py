@@ -25,33 +25,41 @@ async def register_user(
     - Поддерживает назначение нескольких ролей одновременно
     - Автоматически создает связанные записи (студент, родитель и т.д.)
     - Проверяет сложность пароля
-    - Проверяет формат email
     """
+    # Проверяем, не существует ли пользователь с таким логином
+    existing_user = get_user_by_login(db, user_data.login)
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Пользователь с таким логином уже существует"
+        )
+    
+    # Проверяем сложность пароля
+    if not PasswordHasher.is_password_strong(user_data.password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Пароль слишком слабый. Используйте минимум 8 символов, заглавные и строчные буквы, цифры и спецсимволы"
+        )
+    
+    # Проверяем существование указанных ролей
+    valid_roles = []
+    for role_name in user_data.role_names:
+        role = db.query(Role).filter_by(name=role_name).first()
+        if not role:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Роль '{role_name}' не существует. Доступные роли: admin, teacher, student, parent, staff"
+            )
+        valid_roles.append(role)
+    
+    # Проверяем существует ли такая почта у некого пользователя в системе
+    if user_data.email:
+        existing_email = db.query(User).filter_by(email=user_data.email).first()
+        if existing_email:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
+                                detail="Пользователь с таким email уже существует")
+
     try:
-        # Проверяем, не существует ли пользователь с таким логином
-        existing_user = get_user_by_login(db, user_data.login)
-        if existing_user:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Пользователь с таким логином уже существует"
-            )
-
-        # Проверяем сложность пароля
-        if not PasswordHasher.is_password_strong(user_data.password):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Пароль слишком слабый. Используйте минимум 8 символов, заглавные и строчные буквы, цифры и спецсимволы"
-            )
-
-        # Проверяем существование ролей (один цикл)
-        for role_name in user_data.role_names:
-            role = db.query(Role).filter_by(name=role_name).first()
-            if not role:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Роль '{role_name}' не существует. Доступные роли: admin, teacher, student, parent, deputy, security, cashier, librarian, staff"
-                )
-
         # Создаем пользователя с ролями
         user = add_user_with_roles(
             session=db,
@@ -64,12 +72,12 @@ async def register_user(
             phone=user_data.phone,
             email=user_data.email
         )
-
+        
         db.commit()
-
+        
         # Получаем обновленного пользователя со всеми связями
-        user = db.query(User).get(user.id)
-
+        user = db.get(User, user.id)
+        
         # Формируем ответ
         return UserResponse(
             id=user.id,
@@ -135,16 +143,16 @@ async def register_parent_with_children(
         if role:
             add_role_to_user(db, user.id, role.id)
             parent = add_parent(db, user.id)
-
+    
     # Привязываем детей
     if parent:
         for child_id in children_ids:
-            student = db.query(Student).get(child_id)
+            student = db.get(Student, child_id)
             if student and student not in parent.students:
                 parent.students.append(student)
-
+        
         db.commit()
-
+    
     return user
 
 

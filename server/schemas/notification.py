@@ -5,6 +5,7 @@ from server.models.enums import NotificationType
 
 
 class NotificationBase(BaseModel):
+    user_id: int
     type: NotificationType
     message: str
 
@@ -27,9 +28,11 @@ class NotificationOut(NotificationCreate):
     id: int
     is_read: bool
     created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
 
     class Config:
         from_attributes = True
+
 
 
 class NotificationUpdate(BaseModel):
@@ -43,6 +46,7 @@ class NotificationListOut(BaseModel):
     message: str
     is_read: bool
     created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
 
     class Config:
         from_attributes = True
