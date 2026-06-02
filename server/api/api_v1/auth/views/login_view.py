@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy.orm import Session
 
-from server.core import get_db
-from server.schemas import UserLogin, TokenResponse
-from server.api.api_v1.auth.services.auth_service import AuthService
-from server.api.api_v1.auth.services.token_service import TokenService
+from core import get_db
+from schemas import UserLogin, TokenResponse
+from api.api_v1.auth.services.auth_service import AuthService
+from api.api_v1.auth.services.token_service import TokenService
 
-router = APIRouter()
+router = APIRouter(prefix="/login", tags=["authentication"])
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("", response_model=TokenResponse)
 async def login(
     login_data: UserLogin,
     response: Response,

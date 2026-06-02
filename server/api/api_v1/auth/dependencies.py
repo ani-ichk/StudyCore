@@ -7,10 +7,10 @@ from jose.exceptions import JWTError, ExpiredSignatureError
 from datetime import datetime, timedelta
 from functools import wraps
 
-from server.core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
-from server.core import get_db
-from server.models import User
-from server.crud import get_user_by_login
+from core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
+from core import get_db
+from models import User
+from crud import get_user_by_login
 
 security = HTTPBearer()
 

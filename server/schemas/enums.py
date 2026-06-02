@@ -6,12 +6,12 @@ class UserRole(str, Enum):
     TEACHER = "teacher"
     STUDENT = "student"
     PARENT = "parent"
+    STAFF = "staff"
     DEPUTY = "deputy"
     SECURITY = "security"
     CASHIER = "cashier"
     LIBRARIAN = "librarian"
     DIRECTOR = "director"
-    STAFF = "staff"
 
 
 class QRCodePurpose(str, Enum):

@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
-from server.core import get_db
-from server.api.api_v1.auth.services.auth_service import AuthService
-from server.api.api_v1.auth.services.token_service import TokenService
-from server.api.api_v1.auth.dependencies import get_current_user
-from server.models import User
+from core import get_db
+from api.api_v1.auth.services.auth_service import AuthService
+from api.api_v1.auth.services.token_service import TokenService
+from api.api_v1.auth.dependencies import get_current_user
+from models import User
 
 router = APIRouter(prefix="/logout", tags=["authentication"])
 

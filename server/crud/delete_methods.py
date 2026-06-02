@@ -1,7 +1,6 @@
 from models import (
     User, Grade, Homework, Notification, Student, Parent,
-    QRCode, AttendanceLog, LibraryLoan, KeyLog, KeyAction,
-    TeacherSubject, Schedule
+    QRCode, AttendanceLog, LibraryLoan, KeyLog, KeyAction, Schedule
 )
 
 
@@ -20,9 +19,6 @@ def delete_user(session, user_id):
         
         # Удаляем записи расписания этого учителя
         session.query(Schedule).filter_by(teacher_id=user_id).delete()
-        
-        # Удаляем предметы, преподаваемые этим учителем
-        session.query(TeacherSubject).filter_by(teacher_id=user_id).delete()
         
         # Удаляем QR коды
         session.query(QRCode).filter_by(user_id=user_id).delete()

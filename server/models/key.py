@@ -18,10 +18,8 @@ class Key(Base):
     # Связи
     room = relationship("Room", back_populates="keys")
     key_logs = relationship("KeyLog", back_populates="key", cascade="all, delete-orphan")
-    actions = relationship("KeyAction", back_populates="key")
-    key_logs = relationship("KeyLog", back_populates="key", cascade="all, delete")
-    allowed_roles = relationship("KeyAllowedRole", back_populates="key", cascade="all, delete")
     actions = relationship("KeyAction", back_populates="key", cascade="all, delete")
+    allowed_roles = relationship("KeyAllowedRole", back_populates="key", cascade="all, delete")
 
 
 class KeyAllowedRole(Base):
@@ -30,6 +28,8 @@ class KeyAllowedRole(Base):
 
     role_name = Column(String(50), ForeignKey('roles.name'), primary_key=True)
     key_id = Column(Integer, ForeignKey('keys.id'), primary_key=True)
+
+    key = relationship("Key", back_populates="allowed_roles")
 
 
 class KeyLog(Base):

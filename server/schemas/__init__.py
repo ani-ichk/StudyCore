@@ -1,25 +1,13 @@
-from .enums import UserRole, QRCodePurpose, EventType
-from .user import UserBase, UserCreate, UserResponse, UserLogin, UserUpdate
-from .auth import TokenResponse, PasswordChangeRequest, PasswordResetRequest
-from .qrcode import QRCodeGenerateRequest, QRCodeResponse, QRCodeScanRequest, AttendanceEventResponse, AttendanceHistoryItem
-from .menu import MenuCreate, MenuUpdate, MenuResponse, TodayMenuResponse
-from .library import BookCreate, BookOut, LoanCreate, LoanOut, ReturnBook
-from .key_system import KeyCreate, KeyOut, KeyBase, KeyListOut, KeyActionCreate, KeyActionOut, KeyHistoryOut
-from .schedule import ScheduleCreate, ScheduleUpdate, ScheduleBase, ScheduleResponse
-from .grade import GradeCreate, GradeResponse
-from .homework import HomeworkCreate, HomeworkResponse
-from .meal import MealBalanceResponse, MealTopupRequest, MealWithdrawRequest, MealTransactionResponse
-from .notification import NotificationCreate, NotificationResponse
-from .document import DocumentCreate, DocumentResponse, DocumentUploadResponse
 from .enums import (
-    EventType,
-    QRCodePurpose,
+    EventType, 
+    QRCodePurpose, 
     UserRole
 )
 from .user import (
-    UserBase,
-    UserCreate,
-    UserLogin,
+    UserBase, 
+    UserCreate, 
+    UserUpdate,
+    UserLogin, 
     UserResponse
 )
 from .auth import (
@@ -36,10 +24,10 @@ from .qrcode import (
     QRCodeScanRequest,
 )
 from .library import (
-    BookCreate,
-    BookOut,
-    LoanCreate,
-    LoanOut,
+    BookCreate, 
+    BookOut, 
+    LoanCreate, 
+    LoanOut, 
     ReturnBook,
 )
 from .key_system import (
@@ -69,22 +57,67 @@ from .notification import (
     NotificationUpdate,
 )
 
+from .meal import (
+    MealBalanceResponse,
+    MealTopupRequest,
+    MealWithdrawRequest,
+    MealTransactionResponse,
+)
+
+from .menu import (
+    MenuBase,
+    MenuCreate,
+    MenuUpdate,
+    MenuResponse,
+    TodayMenuResponse,
+)
+
+from .document import (
+    DocumentBase,
+    DocumentCreate,
+    DocumentResponse,
+    DocumentUploadResponse,
+)
+
+from .grade import (
+    GradeBase,
+    GradeCreate,
+    GradeResponse,
+)
+
+from .homework import (
+    HomeworkBase,
+    HomeworkCreate,
+    HomeworkResponse,
+)
+
+from .classes import (
+    ClassCreate,
+    ClassUpdate,
+    ClassResponse,
+    StudentInClassResponse,
+    AddStudentToClassRequest,
+)
+
+from .reports import (
+    ClassReport,
+    TeacherReport,
+    StudentReport,
+)
+
+from .parent import (
+    ChildResponse,
+)
+
+from .student import (
+    StudentInfoResponse,
+)
+
+from .teacher import (
+    TeacherInfoResponse,
+)
+
 __all__ = [
-    'UserRole', 'QRCodePurpose', 'EventType',
-    'UserBase', 'UserCreate', 'UserResponse', 'UserLogin', 'UserUpdate',
-    'TokenResponse', 'PasswordChangeRequest', 'PasswordResetRequest',
-    'QRCodeGenerateRequest', 'QRCodeResponse', 'QRCodeScanRequest',
-    'AttendanceEventResponse', 'AttendanceHistoryItem',
-    'MenuCreate', 'MenuUpdate', 'MenuResponse', 'TodayMenuResponse',
-    'BookCreate', 'BookOut', 'LoanCreate', 'LoanOut', 'ReturnBook',
-    'KeyCreate', 'KeyOut', 'KeyBase', 'KeyListOut',
-    'KeyActionCreate', 'KeyActionOut', 'KeyHistoryOut',
-    'ScheduleCreate', 'ScheduleUpdate', 'ScheduleBase', 'ScheduleResponse',
-    'GradeCreate', 'GradeResponse',
-    'HomeworkCreate', 'HomeworkResponse',
-    'MealBalanceResponse', 'MealTopupRequest', 'MealWithdrawRequest', 'MealTransactionResponse',
-    'NotificationCreate', 'NotificationResponse',
-    'DocumentCreate', 'DocumentResponse', 'DocumentUploadResponse',
     "EventType",
     "QRCodePurpose",
     "UserRole",
@@ -101,10 +134,10 @@ __all__ = [
     "QRCodeGenerateRequest",
     "QRCodeResponse",
     "QRCodeScanRequest",
-    "BookCreate",
-    "BookOut",
-    "LoanCreate",
-    "LoanOut",
+    "BookCreate", 
+    "BookOut", 
+    "LoanCreate", 
+    "LoanOut", 
     "ReturnBook",
     "KeyActionCreate",
     "KeyActionOut",
@@ -125,5 +158,36 @@ __all__ = [
     "NotificationCreate",
     "NotificationListOut",
     "NotificationOut",
-    "NotificationUpdate"
+    "NotificationUpdate",
+    "MealBalanceResponse",
+    "MealTopupRequest",
+    "MealWithdrawRequest",
+    "MealTransactionResponse",
+    "MenuBase",
+    "MenuCreate",
+    "MenuUpdate",
+    "MenuResponse",
+    "TodayMenuResponse",
+    "DocumentBase",
+    "DocumentCreate",
+    "DocumentResponse",
+    "DocumentUploadResponse",
+    "GradeBase",
+    "GradeCreate",
+    "GradeResponse",
+    "HomeworkBase",
+    "HomeworkCreate",
+    "HomeworkResponse",
+    "ClassCreate",
+    "ClassUpdate",
+    "ClassResponse",
+    "StudentInClassResponse",
+    "AddStudentToClassRequest",
+    "ClassReport",
+    "TeacherReport",
+    "StudentReport",
+    "ChildResponse",
+    "StudentInfoResponse",
+    "TeacherInfoResponse",
+    "UserUpdate"
 ]

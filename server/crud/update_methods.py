@@ -1,6 +1,5 @@
+from models import User, Grade, Notification, Student, MealTransaction, TransactionType, MealAccount
 from datetime import datetime
-from server.models import User, Grade, Notification, Student, MealTransaction, TransactionType, MealAccount
-
 
 def update_user(session, user_id, **kwargs):
     """Обновить данные пользователя"""

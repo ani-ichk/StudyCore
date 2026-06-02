@@ -10,11 +10,15 @@ PORT_FAST_API: Final[int] = 8085
 # --- Путь к проекту ---
 BASE_DIR: Final[Path] = Path(__file__).resolve().parent.parent
 
-# --- Настройки БД ---
+# --- Настройки БД и документов ---
+DATA_DIR: Final[Path] = BASE_DIR / "data" 
+
 DB_FILENAME: Final[str] = "school_system.db"
-DB_DIR: Final[Path] = BASE_DIR / "data" 
+DB_DIR: Final[Path] = DATA_DIR / "db"
 DB_PATH: Final[Path] = DB_DIR / DB_FILENAME
 DB_URL: Final[str] = f"sqlite:///{DB_PATH}"
+
+DOCUMENTS_DIR: Final[Path] = DATA_DIR / "documents"
 
 # --- Токены / авторизация ---
 SECRET_KEY: Final[str] = "school-system-very-secret-key-2026-change-me-in-production"

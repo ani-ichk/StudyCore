@@ -1,23 +1,25 @@
+"""Модели для бд StudyCore."""
 from .base import Base
 from .user import User
 from .role import Role, UserRole
 from .student import Student
-from .teacher import Teacher
 from .parent import Parent
 from .group import Class
 from .subject import Subject
-from .grade import Grade
-from .menu import Menu
-from .attendance import AttendanceLog
-from .room import Room
-from .schedule import Schedule
-from .meal import MealAccount, MealTransaction
-from .book import Book, LibraryLoan
 from .homework import Homework
+from .attendance import AttendanceLog
 from .notification import Notification
+from .meal import MealAccount, MealTransaction
+from .menu import Menu
+from .book import Book, LibraryLoan
+from .grade import Grade
+from .room import Room
 from .key import Key, KeyLog, KeyAllowedRole, KeyAction
+from .schedule import Schedule
 from .qr_code import QRCode
 from .enums import NotificationType, EventType, RoomType, TransactionType
+from .teacher import Teacher
+from .document import Document
 
 __all__ = [
     "Base",
@@ -25,28 +27,29 @@ __all__ = [
     "Role",
     "UserRole",
     "Student",
-    "Teacher",
     "Parent",
     "Class",
     "Subject",
-    "Grade",
+    "Homework",
     "AttendanceLog",
-    "Room",
-    "Schedule",
+    "Notification",
     "MealAccount",
     "MealTransaction",
     "Book",
     "LibraryLoan",
-    "Homework",
-    "Notification",
+    "Grade",
+    "Room",
     "Key",
     "KeyLog",
     "KeyAllowedRole",
     "KeyAction",
+    "Schedule",
     "QRCode",
     "NotificationType",
     "EventType",
     "RoomType",
     "TransactionType",
-    'Menu',
+    "Menu",
+    "Teacher",
+    "Document"
 ]

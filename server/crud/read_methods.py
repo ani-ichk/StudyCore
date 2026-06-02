@@ -1,10 +1,9 @@
 from datetime import datetime
-from server.models import (
+from models import (
     User, Student, Parent, Grade, Homework,
-    AttendanceLog, Notification, MealTransaction,
+    AttendanceLog, Notification, Schedule, MealTransaction,
     LibraryLoan, Class, Subject
 )
-# from models import Schedule  # Временно отключаем
 
 
 def get_user_by_login(session, login):
@@ -86,11 +85,67 @@ def get_meal_transactions(session, student_id, limit=50):
     return []
 
 
-# Функция check_schedule_conflicts_simple временно отключена
-# def check_schedule_conflicts_simple(session, teacher_id, class_id, day_of_week,
-#                                     lesson_number, exclude_schedule_id=None):
-#     ... (закомментировано)
+def check_schedule_conflicts_simple(session, teacher_id, class_id, day_of_week,
+                                    lesson_number, exclude_schedule_id=None):
+    # Находим все записи в расписании на это время
+    conflicting_entries = session.query(Schedule).filter(
+        Schedule.day_of_week == day_of_week,
+        Schedule.lesson_number == lesson_number,
+        (
+                (Schedule.teacher_id == teacher_id) |  # Учитель уже занят
+                (Schedule.class_id == class_id)  # Класс уже занят
+        )
+    )
+
+    # Исключаем текущую запись при редактировании
+    if exclude_schedule_id:
+        conflicting_entries = conflicting_entries.filter(
+            Schedule.id != exclude_schedule_id
+        )
+
+    conflicting_entries = conflicting_entries.all()
+
+    # Анализируем результаты
+    teacher_conflict = None
+    class_conflict = None
+
+    for entry in conflicting_entries:
+        if entry.teacher_id == teacher_id:
+            teacher_conflict = entry
+        if entry.class_id == class_id:
+            class_conflict = entry
+
+    return {
+        'has_conflicts': len(conflicting_entries) > 0,
+        'teacher_conflict': teacher_conflict is not None,
+        'class_conflict': class_conflict is not None,
+        'conflicting_entries': conflicting_entries,
+        'error_message': _format_conflict_error(session, teacher_conflict, class_conflict)
+    }
 
 
-# def _format_conflict_error(session, teacher_conflict, class_conflict):
-#     ... (закомментировано)
+def _format_conflict_error(session, teacher_conflict, class_conflict):
+    """Форматировать сообщение об ошибке конфликта"""
+    errors = []
+
+    if teacher_conflict:
+        teacher = session.query(User).get(teacher_conflict.teacher_id)
+        subject = session.query(Subject).get(teacher_conflict.subject_id)
+        class_obj = session.query(Class).get(teacher_conflict.class_id)
+
+        errors.append(
+            f"Учитель {teacher.name} уже ведет {subject.name} "
+            f"в классе {class_obj.name} в это время"
+        )
+
+    if class_conflict:
+        class_obj = session.query(Class).get(class_conflict.class_id)
+        teacher = session.query(User).get(class_conflict.teacher_id)
+        subject = session.query(Subject).get(class_conflict.subject_id)
+
+        errors.append(
+            f"Класс {class_obj.name} уже занят уроком {subject.name} "
+            f"у учителя {teacher.name}"
+        )
+
+    return "\n".join(errors) if errors else None

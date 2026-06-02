@@ -1,4 +1,5 @@
 """Сервис для синхронизации данных между клиентом и сервером"""
+# ЗАЧЕМ ЭТО НУЖНО
 from PyQt6.QtCore import QThread, pyqtSignal
 from client.api_client import api_client
 

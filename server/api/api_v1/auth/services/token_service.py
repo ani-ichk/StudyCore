@@ -1,11 +1,13 @@
-from datetime import datetime, timedelta
+import datetime
 from typing import Dict, Any
 from jose import jwt
 from jose.exceptions import JWTError, ExpiredSignatureError
 from fastapi import HTTPException, status, Response
+from sqlalchemy.orm import Session
 
-from server.core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
-from server.models import User
+from core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
+from models import User
+from crud import update_user
 
 
 class TokenService:
@@ -103,7 +105,7 @@ class TokenService:
         Args:
             refresh_token: Refresh токен
             db: Session БД
-
+            
         Returns:
             Новый access токен
         """
@@ -134,11 +136,11 @@ class TokenService:
                 detail="Пользователь не найден",
                 headers={"WWW-Authenticate": "Bearer"},
             )
-
+        
         # Увеличиваем версию токена для инвалидации старых токенов
         new_token_version = user.token_version + 1
         update_user(db, int(user_id), token_version=new_token_version)
-
+        
         # Создаем новый access токен с новой версией
         new_access_token = TokenService.create_access_token(
             data={"sub": user.login, "user_id": int(user_id), "token_version": new_token_version}

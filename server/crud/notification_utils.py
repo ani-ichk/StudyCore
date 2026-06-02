@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from server.models import Notification, NotificationType, Student, Parent, Class
 
-
+# ПРОВЕРИТЬ НУЖНОСТЬ ФАЙЛА
 def notify_parents_of_student(db: Session, student_user_id: int, notif_type: NotificationType, message: str,
                               related_id: int = None, related_type: str = None):
     """Отправить уведомление всем родителям ученика"""
