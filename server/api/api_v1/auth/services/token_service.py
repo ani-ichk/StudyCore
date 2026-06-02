@@ -4,8 +4,8 @@ from jose import jwt
 from jose.exceptions import JWTError, ExpiredSignatureError
 from fastapi import HTTPException, status, Response
 
-from core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
-from models import User
+from server.core import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
+from server.models import User
 
 
 class TokenService:

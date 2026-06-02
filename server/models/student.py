@@ -1,28 +1,21 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from sqlalchemy import Column, Integer, String, Date, ForeignKey
 from sqlalchemy.orm import relationship
 from .base import Base
 
 
 class Student(Base):
-    """Таблица студентов"""
-    __tablename__ = 'students'
+    __tablename__ = "students"
 
     id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.id'), unique=True, nullable=False)
-    class_id = Column(Integer, ForeignKey('classes.id'))
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
+    class_id = Column(Integer, ForeignKey("classes.id"))
+    birth_date = Column(Date)
+    enrollment_date = Column(Date)
 
     # Связи
     user = relationship("User", back_populates="student_profile")
     class_ = relationship("Class", back_populates="students")
-    parents = relationship("Parent", secondary="student_parent", back_populates="students")
-    meal_account = relationship("MealAccount", uselist=False, back_populates="student")
+    parents = relationship("Parent", secondary="student_parents", back_populates="students")
     grades = relationship("Grade", back_populates="student")
+    meal_account = relationship("MealAccount", back_populates="student", uselist=False, cascade="all, delete-orphan")
     homeworks = relationship("Homework", back_populates="student")
-
-
-class StudentParent(Base):
-    """Связующая таблица студентов и родителей"""
-    __tablename__ = 'student_parent'
-
-    student_id = Column(Integer, ForeignKey('students.id'), primary_key=True)
-    parent_id = Column(Integer, ForeignKey('parents.id'), primary_key=True)

@@ -7,7 +7,7 @@ from models import User
 from api.api_v1.auth.dependencies import require_roles
 from schemas.key_system import KeyCreate, KeyOut, KeyListOut, KeyHistoryOut
 
-router = APIRouter(prefix="/keys", tags=["key_system"])
+router = APIRouter()
 
 
 @router.get("/", response_model=list[KeyListOut])

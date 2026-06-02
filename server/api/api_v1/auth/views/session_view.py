@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from core import get_db
-from schemas import UserResponse
-from api.api_v1.auth.services.auth_service import AuthService
-from api.api_v1.auth.dependencies import get_current_user
-from models import User
+from server.core import get_db
+from server.schemas import UserResponse
+from server.api.api_v1.auth.services.auth_service import AuthService
+from server.api.api_v1.auth.dependencies import get_current_user
+from server.models import User
 
 router = APIRouter(prefix="/session", tags=["session"])
 

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 from .base import Base
 
@@ -11,19 +11,6 @@ class Subject(Base):
     name = Column(String(100), unique=True, nullable=False)
 
     # Связи
-    teacher_subjects = relationship("TeacherSubject", back_populates="subject")
-    homeworks = relationship("Homework", back_populates="subject")
-    grades = relationship("Grade", back_populates="subject")
     schedule_entries = relationship("Schedule", back_populates="subject")
-
-
-class TeacherSubject(Base):
-    """Связующая таблица учителей и предметов"""
-    __tablename__ = 'teacher_subject'
-
-    teacher_id = Column(Integer, ForeignKey('users.id'), primary_key=True)
-    subject_id = Column(Integer, ForeignKey('subjects.id'), primary_key=True)
-
-    # Связи
-    teacher = relationship("User", back_populates="teacher_subjects")
-    subject = relationship("Subject", back_populates="teacher_subjects")
+    grades = relationship("Grade", back_populates="subject")
+    homeworks = relationship("Homework", back_populates="subject")  # ← ДОБАВИТЬ эту строку

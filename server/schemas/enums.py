@@ -6,6 +6,11 @@ class UserRole(str, Enum):
     TEACHER = "teacher"
     STUDENT = "student"
     PARENT = "parent"
+    DEPUTY = "deputy"
+    SECURITY = "security"
+    CASHIER = "cashier"
+    LIBRARIAN = "librarian"
+    DIRECTOR = "director"
     STAFF = "staff"
 
 
