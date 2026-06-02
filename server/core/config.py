@@ -5,7 +5,7 @@ from typing import Final
 
 # --- Настройка FastApi ---
 HOST_FAST_API: Final[str] = "127.0.0.1"
-PORT_FAST_API: Final[int] = 8080
+PORT_FAST_API: Final[int] = 8085
 
 # --- Путь к проекту ---
 BASE_DIR: Final[Path] = Path(__file__).resolve().parent.parent
@@ -22,9 +22,21 @@ ALGORITHM: Final[str] = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES: Final[int] = 60 * 24 * 7
 
 # --- Роли / админ ---
-DEFAULT_ROLES: Final[list[str]] = ["admin", "teacher", "student", "parent", "staff"]
+DEFAULT_ROLES: Final[list[str]] = [
+    "admin",
+    "teacher",
+    "student",
+    "parent",
+    "deputy",
+    "security",
+    "cashier",
+    "librarian"
+]
+
 DEFAULT_ADMIN_LOGIN: Final[str] = "admin"
 DEFAULT_ADMIN_PASSWORD: Final[str] = "admin123"
 DEFAULT_ADMIN_NAME: Final[str] = "Admin"
 DEFAULT_ADMIN_SURNAME: Final[str] = "Admin"
 DEFAULT_ADMIN_EMAIL: Final[str] = "admin@admin.ru"
+
+

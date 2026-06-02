@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
-from models import Key, KeyAction, KeyLog
+from server.models import Key, KeyAction, KeyLog
 from schemas import KeyCreate
 
 
