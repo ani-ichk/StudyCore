@@ -15,6 +15,7 @@ class Book(Base):
     quantity_total = Column(Integer, default=0)
     quantity_available = Column(Integer, default=0)
 
+
     # Связи
     loans = relationship("LibraryLoan", back_populates="book")
 
@@ -33,3 +34,7 @@ class LibraryLoan(Base):
     # Связи
     book = relationship("Book", back_populates="loans")
     user = relationship("User", back_populates="library_loans")
+    # Добавляем связь со студентом через user
+    @property
+    def student(self):
+        return self.user.student_profile if self.user else None

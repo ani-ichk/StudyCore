@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6def78e5-0512-425b-8793-59c3102990a7" name="Changes" comment="клиент + сервер (частичная реализация, еще в разработке)">
+      <change afterPath="$PROJECT_DIR$/.idea/StudyCore.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/api_client.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/base_window.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/dialogs/login_dialog.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/error_handlers.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/admin_notifications_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/attendance_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/meal_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/notifications_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/reports_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/modules/settings_widget.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/admin_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/cashier_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/deputy_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/director_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/librarian_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/parent_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/security_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/student_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/pages/teacher_pages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/resources/logo.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/ui/styles.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/avatars/user_1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/avatars/user_2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/avatars/user_3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/avatars/user_4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/documents/20260601_192630_Лабораторная работа 16.docx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/run.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/attendance/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/classes/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/documents/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/grades/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/meal/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/parents/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/reports/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/rooms/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/students/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/subjects/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/teachers/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/api/api_v1/users/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/crud/notification_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/data/school_system.db" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/models/document.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/models/menu.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/models/teacher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/schemas/document.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/schemas/grade.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/schemas/homework.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/schemas/meal.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/schemas/menu.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/scripts/populate_test_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/client/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/ui/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/client/ui/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/ui/modules/qrpopup.py" beforeDir="false" afterPath="$PROJECT_DIR$/client/ui/modules/qrpopup.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/services/auth_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/services/auth_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/services/token_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/services/token_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/views/login_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/views/login_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/views/logout_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/views/logout_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/views/register_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/views/register_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/auth/views/session_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/auth/views/session_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/keysys/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/keysys/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/keysys/key_system.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/keysys/key_system.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/library/views/books_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/library/views/books_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/library/views/loans_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/library/views/loans_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/notifications/views/notifications_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/notifications/views/notifications_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/attendance_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/attendance_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/history_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/history_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/qr_generator_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/qr_generator_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/qr_scanner_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/services/qr_scanner_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/generate_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/generate_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/history_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/history_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/scaning_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/qrcode/views/scaning_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/schedule/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/api/api_v1/schedule/schedule_sys.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/api/api_v1/schedule/schedule_sys.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/core/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/core/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/core/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/core/seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/core/seed.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/add_methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/add_methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/delete_methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/delete_methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/key_system.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/key_system.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/read_methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/read_methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/schedule.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/schedule.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/crud/update_methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/crud/update_methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/book.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/book.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/enums.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/enums.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/group.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/group.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/key.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/key.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/meal.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/meal.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/parent.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/parent.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/role.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/role.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/schedule.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/schedule.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/student.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/student.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/subject.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/subject.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/models/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/enums.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/enums.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/key_system.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/key_system.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/library.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/library.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/notification.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/notification.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/schedule.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/schedule.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/schemas/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/schemas/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/scripts/auth_methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/scripts/auth_methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/scripts/qrcode.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/scripts/qrcode.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/scripts/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/scripts/security.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/scripts/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/server/scripts/utils.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <favorite-branches>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="develop" />
+                <branch-info repo="$PROJECT_DIR$" source="feature/save-from-develop" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </favorite-branches>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Real-Dashuk0-28&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ani-ichk/StudyCore.git&quot;,
+    &quot;accountId&quot;: &quot;7a203142-d0f5-438c-9f9e-6f726196ba11&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3AmXVXICdaco23ISCGpVkOfItsR" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.add_admin_meal_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python.add_all_users.executor&quot;: &quot;Run&quot;,
+    &quot;Python.add_multi_role_user.executor&quot;: &quot;Run&quot;,
+    &quot;Python.add_security.executor&quot;: &quot;Run&quot;,
+    &quot;Python.app.executor&quot;: &quot;Run&quot;,
+    &quot;Python.bd.executor&quot;: &quot;Run&quot;,
+    &quot;Python.check_and_fix_admin.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_fresh_db.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_new_db.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_security_user.executor&quot;: &quot;Run&quot;,
+    &quot;Python.fill_database.executor&quot;: &quot;Run&quot;,
+    &quot;Python.init_db.executor&quot;: &quot;Run&quot;,
+    &quot;Python.init_db_script.executor&quot;: &quot;Run&quot;,
+    &quot;Python.init_test_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run.executor&quot;: &quot;Run&quot;,
+    &quot;Python.seed.executor&quot;: &quot;Run&quot;,
+    &quot;Python.seed_simple.executor&quot;: &quot;Run&quot;,
+    &quot;Python.setup_db.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Panda/PycharmProjects/StudyCore/client/ui/resources&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\client\ui\resources" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\server\data\img" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\server\data" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\client\ui\resources" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\client\ui" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\client\ui\widgets" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\server\core" />
+      <recent name="C:\Users\Panda\PycharmProjects\StudyCore\client" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.add_admin_meal_account">
+    <configuration name="add_admin_meal_account" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="StudyCore" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/add_admin_meal_account.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="run" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="StudyCore" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/run.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="seed_simple" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="StudyCore" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/seed_simple.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="setup_db" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="StudyCore" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/setup_db.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="test" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="StudyCore" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/test.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.add_admin_meal_account" />
+        <item itemvalue="Python.test" />
+        <item itemvalue="Python.run" />
+        <item itemvalue="Python.setup_db" />
+        <item itemvalue="Python.seed_simple" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-e0ed3721d81e-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.159" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6def78e5-0512-425b-8793-59c3102990a7" name="Changes" comment="" />
+      <created>1773198745100</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773198745100</updated>
+    </task>
+    <task id="LOCAL-00001" summary="UI начало">
+      <option name="closed" value="true" />
+      <created>1779953475463</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1779953475468</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Запуск">
+      <option name="closed" value="true" />
+      <created>1779953493866</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1779953493866</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Клиент + Сервер часть 1">
+      <option name="closed" value="true" />
+      <created>1780148883472</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1780148883472</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Полный функционал питания (баланс, транзакции, меню, права доступа, уведомления)">
+      <option name="closed" value="true" />
+      <created>1780388168823</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1780388168823</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Полный функционал питания (баланс, транзакции, меню, права доступа, уведомления)">
+      <option name="closed" value="true" />
+      <created>1780391285754</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1780391285754</updated>
+    </task>
+    <task id="LOCAL-00006" summary="клиент + сервер (частичная реализация, еще в разработке)">
+      <option name="closed" value="true" />
+      <created>1780391732705</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1780391732705</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="bef588e3-a38d-45cc-9df3-eb882bb59e2d" value="TOOL_WINDOW" />
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+        <entry key="bef588e3-a38d-45cc-9df3-eb882bb59e2d">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="UI начало" />
+    <MESSAGE value="Запуск" />
+    <MESSAGE value="Клиент + Сервер часть 1" />
+    <MESSAGE value="Полный функционал питания (баланс, транзакции, меню, права доступа, уведомления)" />
+    <MESSAGE value="клиент + сервер (частичная реализация, еще в разработке)" />
+    <option name="LAST_COMMIT_MESSAGE" value="клиент + сервер (частичная реализация, еще в разработке)" />
+  </component>
+</project>

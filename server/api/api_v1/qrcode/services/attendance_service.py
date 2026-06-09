@@ -2,8 +2,8 @@ from datetime import datetime
 from typing import Optional, Dict, Any, Tuple
 from sqlalchemy.orm import Session
 
-from models import AttendanceLog, User, EventType
-from schemas import EventType as EventTypeSchema
+from server.models import AttendanceLog, User, EventType
+from server.schemas import EventType as EventTypeSchema
 
 class AttendanceService:
     """Сервис для логики посещаемости."""

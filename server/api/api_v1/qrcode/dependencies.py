@@ -1,8 +1,8 @@
 from fastapi import Depends
 from sqlalchemy.orm import Session
 
-from core import get_db
-from api.api_v1.qrcode.services import (
+from server.core import get_db
+from server.api.api_v1.qrcode.services import (
     QRGeneratorService,
     QRScannerService,
     AttendanceService,

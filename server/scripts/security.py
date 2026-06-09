@@ -10,27 +10,19 @@ class PasswordHasher:
 
     @staticmethod
     def hash_password(password: str) -> str:
-        """
-        Хэширование пароля с использованием bcrypt
-        Возвращает строку в формате: $2b$12$...
-        """
-        # Генерируем соль и хэшируем пароль
+        """Хэширование пароля с использованием bcrypt"""
         salt = bcrypt.gensalt(rounds=12)
         hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
-        
-        # Возвращаем только хэш (bcrypt уже включает соль)
         return hashed.decode('utf-8')
 
     @staticmethod
     def verify_password(password: str, hashed_password: str) -> bool:
         """Проверка пароля"""
         try:
-            # Просто проверяем пароль с сохраненным хэшем
             password_bytes = password.encode('utf-8')
             stored_hash = hashed_password.encode('utf-8')
-            
             return bcrypt.checkpw(password_bytes, stored_hash)
-        except Exception as e:
+        except Exception:
             return False
 
     @staticmethod
@@ -44,19 +36,18 @@ class PasswordHasher:
         """Проверка силы пароля"""
         if len(password) < 8:
             return False
-        
+
         has_upper = bool(re.search(r'[A-Z]', password))
         has_lower = bool(re.search(r'[a-z]', password))
         has_digit = bool(re.search(r'\d', password))
         has_special = bool(re.search(r'[!@#$%^&*(),.?":{}|<>]', password))
-        
-        # Требуем минимум 3 из 4 критериев для большей гибкости
+
         criteria_met = sum([has_upper, has_lower, has_digit, has_special])
         return criteria_met >= 3
 
 
 class TokenManager:
-    """Управление токенами (для API, сброса пароля и т.д.)"""
+    """Управление токенами"""
 
     @staticmethod
     def generate_token(length=32) -> str:

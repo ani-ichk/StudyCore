@@ -2,8 +2,8 @@ from typing import Optional, Tuple, Dict, Any
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
-from models import User
-from scripts import QRCodeService
+from server.models import User
+from server.scripts import QRCodeService
 
 
 class QRScannerService:

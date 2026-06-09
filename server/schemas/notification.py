@@ -1,13 +1,26 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 from datetime import datetime
 from typing import Optional
-from models.enums import NotificationType
+from server.models.enums import NotificationType
 
 
-class NotificationCreate(BaseModel):
-    user_id: int
+class NotificationBase(BaseModel):
     type: NotificationType
     message: str
+
+
+class NotificationCreate(NotificationBase):
+    user_id: int
+
+
+class NotificationResponse(NotificationBase):
+    id: int
+    user_id: int
+    is_read: bool
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
 
 
 class NotificationOut(NotificationCreate):
@@ -15,7 +28,8 @@ class NotificationOut(NotificationCreate):
     is_read: bool
     created_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+    class Config:
+        from_attributes = True
 
 
 class NotificationUpdate(BaseModel):
@@ -30,4 +44,5 @@ class NotificationListOut(BaseModel):
     is_read: bool
     created_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+    class Config:
+        from_attributes = True

@@ -12,7 +12,7 @@ import requests
 
 @dataclass
 class QRScannerConfig:
-    base_url: str = "http://127.0.0.1:8080" # базовый URL сервера для отправки данных сканирования
+    base_url: str = "http://127.0.0.1:8085" # базовый URL сервера для отправки данных сканирования
     scan_path: str = "/api/v1/scan" # путь на сервере для отправки данных сканирования
     camera_index: int = 0 # индекс камеры (0 - обычно встроенная, 1 - внешняя)
     frame_interval_ms: int = 30 # частота обновления кадров
