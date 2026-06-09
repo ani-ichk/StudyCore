@@ -13,9 +13,9 @@ router = APIRouter(prefix="/notifications", tags=["notifications"])
 
 @router.post("", response_model=NotificationOut)
 async def create_notification(
-    data: NotificationCreate,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles(["admin", "staff", "teacher"]))
+        data: NotificationCreate,
+        db: Session = Depends(get_db),
+        current_user: User = Depends(require_roles(["admin", "teacher", "security"]))
 ):
     """Отправить уведомление пользователю"""
     user = db.get(User, data.user_id)
@@ -26,9 +26,9 @@ async def create_notification(
 
 @router.get("/me", response_model=List[NotificationListOut])
 async def get_my_notifications(
-    unread_only: bool = False,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+        unread_only: bool = False,
+        db: Session = Depends(get_db),
+        current_user: User = Depends(get_current_user)
 ):
     """Мои уведомления"""
     return get_user_notifications(db, current_user.id, unread_only)
@@ -36,11 +36,11 @@ async def get_my_notifications(
 
 @router.get("/user/{user_id}", response_model=List[NotificationListOut])
 async def get_user_notifications_by_admin(
-    user_id: int,
-    unread_only: bool = False,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles(["admin", "staff", "teacher"])),
-    perm_checker = Depends(get_permission_checker)
+        user_id: int,
+        unread_only: bool = False,
+        db: Session = Depends(get_db),
+        current_user: User = Depends(require_roles(["admin", "teacher", "security"])),
+        perm_checker=Depends(get_permission_checker)
 ):
     """Уведомления пользователя (для админа/учителя)"""
     if not perm_checker.can_access_user_data(current_user, user_id):
@@ -50,40 +50,40 @@ async def get_user_notifications_by_admin(
 
 @router.patch("/{notification_id}/read", response_model=NotificationOut)
 async def mark_notification_as_read_endpoint(
-    notification_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+        notification_id: int,
+        db: Session = Depends(get_db),
+        current_user: User = Depends(get_current_user)
 ):
     """Пометить уведомление как прочитанное"""
     notification = db.get(Notification, notification_id)
     if not notification:
         raise HTTPException(status_code=404, detail="Уведомление не найдено")
-    
+
     if notification.user_id != current_user.id and "admin" not in [r.name for r in current_user.roles]:
         raise HTTPException(status_code=403, detail="Это не ваше уведомление")
-    
+
     return mark_notification_as_read(db, notification_id)
 
 
 @router.delete("/{notification_id}")
 async def delete_notification_endpoint(
-    notification_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles(["admin", "staff"]))
+        notification_id: int,
+        db: Session = Depends(get_db),
+        current_user: User = Depends(require_roles(["admin", "security"]))
 ):
     """Удалить уведомление (только админ/персонал)"""
     notification = db.get(Notification, notification_id)
     if not notification:
         raise HTTPException(status_code=404, detail="Уведомление не найдено")
-    
+
     delete_notification(db, notification_id)
     return {"ok": True}
 
 
 @router.get("/unread/count")
 async def get_unread_count(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+        db: Session = Depends(get_db),
+        current_user: User = Depends(get_current_user)
 ):
     """Количество непрочитанных уведомлений"""
     count = db.query(Notification).filter(
@@ -95,8 +95,8 @@ async def get_unread_count(
 
 @router.post("/me/mark-all-read")
 async def mark_all_as_read(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+        db: Session = Depends(get_db),
+        current_user: User = Depends(get_current_user)
 ):
     """Пометить все уведомления как прочитанные"""
     db.query(Notification).filter(

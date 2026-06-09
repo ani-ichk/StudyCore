@@ -6,16 +6,16 @@ from .enums import TransactionType
 
 
 class MealAccount(Base):
-    """Таблица счетов для питания"""
+    """Таблица счетов для питания (привязана к пользователю)"""
     __tablename__ = 'meal_accounts'
 
     id = Column(Integer, primary_key=True)
-    student_id = Column(Integer, ForeignKey('students.id'), unique=True, nullable=False)
+    user_id = Column(Integer, ForeignKey('users.id'), unique=True, nullable=False)
     balance = Column(Float, default=0.0)
 
     # Связи
-    student = relationship("Student", back_populates="meal_account")
-    transactions = relationship("MealTransaction", back_populates="account")
+    user = relationship("User", back_populates="meal_account")
+    transactions = relationship("MealTransaction", back_populates="account", cascade="all, delete-orphan")
 
 
 class MealTransaction(Base):

@@ -3,8 +3,8 @@ from typing import List, Optional, Dict, Any
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 
-from models import AttendanceLog, User, EventType
-from schemas import AttendanceHistoryItem
+from server.models import AttendanceLog, User, EventType
+from server.schemas import AttendanceHistoryItem
 
 
 class HistoryService:

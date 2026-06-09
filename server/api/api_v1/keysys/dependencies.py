@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from models import User, KeyAllowedRole, Role, Key
+from server.models import User, KeyAllowedRole, Role, Key
 
 
 def can_access_key_room(db: Session, user_id: int, room_id: int) -> bool:

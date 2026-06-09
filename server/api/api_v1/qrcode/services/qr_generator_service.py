@@ -3,8 +3,8 @@ from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
 from sqlalchemy.orm import Session
 
-from models import QRCode, User
-from scripts import QRCodeService
+from server.models import QRCode, User
+from server.scripts import QRCodeService
 
 
 class QRGeneratorService:

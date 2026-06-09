@@ -20,7 +20,7 @@ router = APIRouter(prefix="/schedule", tags=["Расписание"])
 def create_new_schedule(
         schedule: ScheduleCreate,
         db: Session = Depends(get_db),
-        current_user: User = Depends(require_roles(["admin", "завуч", "head_teacher"]))
+        current_user: User = Depends(require_roles(["admin", "deputy", "head_teacher"]))
 ):
     """Создать урок — только администрация и завуч"""
 
@@ -39,13 +39,14 @@ def update_existing_schedule(
         schedule_id: int,
         schedule_update: ScheduleUpdate,
         db: Session = Depends(get_db),
-        current_user: User = Depends(require_roles(["admin", "завуч", "head_teacher"]))
+        current_user: User = Depends(require_roles(["admin", "deputy"]))
 ):
     """Обновить урок"""
     db_schedule = get_schedule(db, schedule_id)
     if not db_schedule:
         raise HTTPException(status_code=404, detail="Урок не найден")
 
+    # Проверяем конфликты только для тех полей, которые переданы
     conflicts = check_schedule_conflicts(db, schedule_update, exclude_id=schedule_id)
     if conflicts:
         raise HTTPException(
@@ -63,7 +64,7 @@ def update_existing_schedule(
 def delete_existing_schedule(
         schedule_id: int,
         db: Session = Depends(get_db),
-        current_user: User = Depends(require_roles(["admin", "завуч"]))
+        current_user: User = Depends(require_roles(["admin", "zavuch"]))
 ):
     """Удалить урок — только админ и завуч"""
     if not delete_schedule(db, schedule_id):
@@ -115,3 +116,17 @@ def read_one_schedule(
     if not schedule:
         raise HTTPException(status_code=404, detail="Урок не найден")
     return schedule
+
+
+@router.post("/check-conflicts")
+def check_conflicts(
+    schedule_data: ScheduleCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Проверка конфликтов расписания без сохранения"""
+    conflicts = check_schedule_conflicts(db, schedule_data)
+    return {
+        "has_conflicts": len(conflicts) > 0,
+        "conflicts": conflicts
+    }

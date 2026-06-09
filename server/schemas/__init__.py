@@ -1,101 +1,55 @@
-from .enums import (
-    EventType, 
-    QRCodePurpose, 
-    UserRole
-)
+from .enums import UserRole, QRCodePurpose, EventType
 from .user import (
-    UserBase, 
-    UserCreate, 
-    UserLogin, 
-    UserResponse
+    UserBase, UserCreate, UserResponse, UserLogin, UserUpdate
 )
 from .auth import (
-    PasswordChangeRequest,
-    PasswordResetRequest,
-    RefreshTokenRequest,
-    TokenResponse,
+    TokenResponse, PasswordChangeRequest, PasswordResetRequest,
 )
 from .qrcode import (
-    AttendanceEventResponse,
+    QRCodeGenerateRequest, QRCodeResponse,
+    QRCodeScanRequest, AttendanceEventResponse,
     AttendanceHistoryItem,
-    QRCodeGenerateRequest,
-    QRCodeResponse,
-    QRCodeScanRequest,
 )
+from .menu import MenuCreate, MenuUpdate, MenuResponse, TodayMenuResponse
 from .library import (
-    BookCreate, 
-    BookOut, 
-    LoanCreate, 
-    LoanOut, 
-    ReturnBook,
+    BookCreate, BookOut, LoanCreate, LoanOut, ReturnBook,
 )
 from .key_system import (
-    KeyActionCreate,
-    KeyActionOut,
-    KeyBase,
-    KeyCreate,
-    KeyHistoryOut,
-    KeyListOut,
-    KeyOut,
-    KeyUpdate,
-    KeyActionBase,
-    KeyLogBase,
-    KeyLogCreate,
-    KeyLogOut,
+    KeyCreate, KeyOut, KeyBase, KeyListOut, KeyActionCreate, KeyActionOut, KeyHistoryOut,
 )
 from .schedule import (
-    ScheduleBase,
-    ScheduleCreate,
-    ScheduleResponse,
-    ScheduleUpdate,
+    ScheduleCreate, ScheduleUpdate, ScheduleBase, ScheduleResponse,
+)
+from .grade import (
+    GradeCreate, GradeResponse
+)
+from .homework import (
+    HomeworkCreate, HomeworkResponse
+)
+from .meal import (
+    MealBalanceResponse, MealTopupRequest, MealWithdrawRequest, MealTransactionResponse
 )
 from .notification import (
-    NotificationCreate,
-    NotificationListOut,
-    NotificationOut,
-    NotificationUpdate,
+    NotificationCreate, NotificationResponse, NotificationOut, NotificationListOut
+)
+from .document import (
+    DocumentCreate, DocumentResponse, DocumentUploadResponse
 )
 
 __all__ = [
-    "EventType",
-    "QRCodePurpose",
-    "UserRole",
-    "UserBase",
-    "UserCreate",
-    "UserLogin",
-    "UserResponse",
-    "PasswordChangeRequest",
-    "PasswordResetRequest",
-    "RefreshTokenRequest",
-    "TokenResponse",
-    "AttendanceEventResponse",
-    "AttendanceHistoryItem",
-    "QRCodeGenerateRequest",
-    "QRCodeResponse",
-    "QRCodeScanRequest",
-    "BookCreate", 
-    "BookOut", 
-    "LoanCreate", 
-    "LoanOut", 
-    "ReturnBook",
-    "KeyActionCreate",
-    "KeyActionOut",
-    "KeyBase",
-    "KeyCreate",
-    "KeyHistoryOut",
-    "KeyListOut",
-    "KeyOut",
-    "KeyUpdate",
-    "KeyActionBase",
-    "KeyLogBase",
-    "KeyLogCreate",
-    "KeyLogOut",
-    "ScheduleBase",
-    "ScheduleCreate",
-    "ScheduleResponse",
-    "ScheduleUpdate",
-    "NotificationCreate",
-    "NotificationListOut",
-    "NotificationOut",
-    "NotificationUpdate"
+    'UserRole', 'QRCodePurpose', 'EventType',
+    'UserBase', 'UserCreate', 'UserResponse', 'UserLogin', 'UserUpdate',
+    'TokenResponse', 'PasswordChangeRequest', 'PasswordResetRequest',
+    'QRCodeGenerateRequest', 'QRCodeResponse', 'QRCodeScanRequest',
+    'AttendanceEventResponse', 'AttendanceHistoryItem',
+    'MenuCreate', 'MenuUpdate', 'MenuResponse', 'TodayMenuResponse',
+    'BookCreate', 'BookOut', 'LoanCreate', 'LoanOut', 'ReturnBook',
+    'KeyCreate', 'KeyOut', 'KeyBase', 'KeyListOut',
+    'KeyActionCreate', 'KeyActionOut', 'KeyHistoryOut',
+    'ScheduleCreate', 'ScheduleUpdate', 'ScheduleBase', 'ScheduleResponse',
+    'GradeCreate', 'GradeResponse',
+    'HomeworkCreate', 'HomeworkResponse',
+    'MealBalanceResponse', 'MealTopupRequest', 'MealWithdrawRequest', 'MealTransactionResponse',
+    'NotificationCreate', 'NotificationResponse', 'NotificationOut', 'NotificationListOut',
+    'DocumentCreate', 'DocumentResponse', 'DocumentUploadResponse',
 ]

@@ -16,6 +16,7 @@ class RoomType(enum.Enum):
     LIBRARY = "library"
     STORAGE = "storage_room"
     OFFICE = "office"
+    GYM = "gym"
     OTHER = "other"
 
 

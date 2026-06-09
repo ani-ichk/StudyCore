@@ -2,15 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException, status, File, UploadFile
 from sqlalchemy.orm import Session
 from typing import Optional
 
-from core import get_db
-from schemas import (
+from server.core import get_db
+from server.schemas import (
     QRCodeScanRequest, AttendanceEventResponse, 
     EventType, QRCodePurpose
 )
-from api.api_v1.qrcode.services.qr_scanner_service import QRScannerService
-from api.api_v1.qrcode.services.attendance_service import AttendanceService
-from api.api_v1.auth.dependencies import require_roles, get_permission_checker
-from models import User
+from server.api.api_v1.qrcode.services.qr_scanner_service import QRScannerService
+from server.api.api_v1.qrcode.services.attendance_service import AttendanceService
+from server.api.api_v1.auth.dependencies import require_roles, get_permission_checker
+from server.models import User
 
 router = APIRouter(prefix="/scan", tags=["qrcode-scanning"])
 
